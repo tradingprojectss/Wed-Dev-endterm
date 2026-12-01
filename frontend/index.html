@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · UniHub University</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="" data-page="home">
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Admissions open · Fall 2026</p>
+          <h1>Learn what moves the world forward.</h1>
+          <p class="lead">UniHub University puts courses, enrollment and your weekly timetable in one place. Pick a course, reserve your seat and plan your semester in minutes.</p>
+          <div class="hero-actions">
+            <a id="cta-main" class="btn btn-primary btn-lg" href="register.html">Get started</a>
+            <a id="cta-second" class="btn btn-outline btn-lg" href="pages/about.html">About us</a>
+          </div>
+          <p id="welcome-line" class="muted"></p>
+        </div>
+        <div class="hero-art"><img src="images/hero.svg" alt="Illustration of university campus buildings at sunset" width="600" height="520"></div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="University in numbers">
+      <ul class="stats">
+        <li><strong data-stat="courses">…</strong> courses this semester</li>
+        <li><strong data-stat="faculties">…</strong> study areas</li>
+        <li><strong data-stat="users">…</strong> registered users</li>
+        <li><strong data-stat="enrollments">…</strong> active enrollments</li>
+      </ul>
+    </section>
+
+    <section class="section container">
+      <div class="section-head"><h2>Features</h2></div>
+      <div class="grid grid-3">
+        <article class="card feature-card"><span class="icon" aria-hidden="true">🔎</span><h3>Smart course catalog</h3><p class="muted">Search by keyword, filter by faculty and level, sort by rating or free seats.</p></article>
+        <article class="card feature-card"><span class="icon" aria-hidden="true">🎟️</span><h3>Seat reservation</h3><p class="muted">Send an enrollment request in one form. The system checks free seats and schedule conflicts for you.</p></article>
+        <article class="card feature-card"><span class="icon" aria-hidden="true">🗓️</span><h3>Personal timetable</h3><p class="muted">Your confirmed and pending courses are collected into a weekly schedule automatically.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>Top rated courses</h2><a class="btn btn-outline" href="pages/courses.html">All courses</a></div>
+        <div class="grid grid-3" id="popular"></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-head"><h2>Latest news</h2><a class="btn btn-outline" href="pages/news.html">All news</a></div>
+      <div class="grid grid-3" id="latest-news"></div>
+    </section>
+
+    <section class="container section">
+      <div class="cta-band">
+        <h2>Ready to plan your semester?</h2>
+        <p>Create an account and reserve your first seat today.</p>
+        <a id="cta-bottom" class="btn btn-primary btn-lg" href="register.html">Create account</a>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

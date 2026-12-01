@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · UniHub University</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="contact">
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+
+    <section class="container">
+      <div class="page-head"><h1>Contact us</h1><p>Questions about admissions, courses or your account? Write to us.</p></div>
+      <div class="two-col">
+        <form id="contact-form" class="card panel" novalidate>
+    <div class="field">
+      <label for="full_name">Your name</label>
+      <input type="text" id="full_name" name="full_name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="subject">Subject</label>
+      <select id="subject" name="subject" ><option value="">Choose...</option><option>Admissions</option><option>Courses and schedule</option><option>Technical problem</option><option>Other</option></select>
+    </div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+        </form>
+        <div class="prose">
+          <h2>Admissions office</h2>
+          <address>
+            12 Tole Bi Street, Almaty, Kazakhstan<br>
+            <a href="mailto:info@unihub.kz">info@unihub.kz</a><br>
+            +7 727 000 00 00
+          </address>
+          <h3>Working hours</h3>
+          <table class="info-table"><tbody>
+            <tr><th scope="row">Mon – Fri</th><td>09:00 – 18:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

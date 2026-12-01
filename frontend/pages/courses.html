@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses · UniHub University</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="courses">
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+
+    <section class="container">
+      <div class="page-head"><h1>Course catalog</h1><p>Find a course that fits your study plan. Results are loaded from the database as you type.</p></div>
+      <form id="filters" class="filters" role="search" novalidate>
+        <div class="field"><label for="q">🔍 Search</label><input type="search" id="q" name="q" placeholder="Course, code or instructor..."></div>
+        <div class="field"><label for="faculty_id">Faculty</label><select id="faculty_id" name="faculty_id"><option value="">All faculties</option></select></div>
+        <div class="field"><label for="level">Level</label><select id="level" name="level"><option value="">All levels</option></select></div>
+        <div class="field"><label for="sort">Sort by</label>
+          <select id="sort" name="sort"><option value="title">Title (A–Z)</option><option value="rating">Rating</option><option value="credits">Credits</option><option value="seats">Free seats</option><option value="newest">Newest</option></select></div>
+        <div class="filters-foot">
+          <div class="field check"><label><input type="checkbox" name="available"> Only courses with free seats</label></div>
+          <div><button type="submit" class="btn btn-primary">Search</button> <button type="button" class="btn btn-outline" id="reset-filters">Reset</button></div>
+        </div>
+      </form>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="results" class="grid grid-3"></div>
+      <div id="pager" class="chips pager" aria-label="Pagination"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/courses.js"></script>
+</body>
+</html>
