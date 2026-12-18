@@ -1,5 +1,3 @@
-/* schedule.js — weekly timetable built by PHP from the user's active enrollments (JOIN of 4 tables) */
-
 UI.ready(async function () {
   const board = $('#timetable');
   const info = $('#schedule-info');

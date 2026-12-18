@@ -1,5 +1,3 @@
-/* api.js — one place for every request to the PHP backend (Fetch API + JSON). */
-
 class ApiError extends Error {
   constructor(status, message, fields) {
     super(message);
@@ -26,7 +24,7 @@ const API = (function () {
     const init = { method, headers, credentials: 'same-origin' };
     if (method !== 'GET') headers['X-CSRF-Token'] = csrf;
     if (opts.form) {
-      init.body = opts.form;                       // FormData (file upload)
+      init.body = opts.form;
     } else if (opts.body !== undefined) {
       headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(opts.body);
@@ -42,7 +40,6 @@ const API = (function () {
     try { data = await res.json(); } catch (e) {
       throw new ApiError(res.status, 'The server sent an unexpected response (status ' + res.status + ').');
     }
-    // Token out of date (e.g. session expired): fetch a fresh one and retry once
     if (res.status === 403 && /CSRF/.test(data.error || '') && !retried) {
       await API.refresh();
       return request(method, path, opts, true);

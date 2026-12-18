@@ -3,10 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/../lib/bootstrap.php';
 allow(['GET']);
 
-/*
- * Catalog: search + filters + sorting + pagination, all done in SQL.
- * Uses: 3 JOINs, LEFT JOIN (reviews), aggregate AVG/COUNT, GROUP BY, HAVING, correlated subquery.
- */
 [$page, $size, $offset] = paging(6, 24);
 
 $where = [];
@@ -34,7 +30,6 @@ if ($minCredits !== null) {
 }
 $having = ($_GET['available'] ?? '') === '1' ? 'HAVING seats_left > 0' : '';
 
-// Whitelist for ORDER BY: user input never goes into SQL directly.
 $sorts = [
     'title'   => 'c.title ASC',
     'rating'  => 'avg_rating DESC, c.title ASC',
@@ -61,7 +56,7 @@ $base = "
      $having";
 
 $total = (int) q("SELECT COUNT(*) FROM ($base) x", $params)->fetchColumn();
-$rows = q("$base ORDER BY $order LIMIT $size OFFSET $offset", $params)->fetchAll();   // $size/$offset are ints from paging()
+$rows = q("$base ORDER BY $order LIMIT $size OFFSET $offset", $params)->fetchAll();
 
 foreach ($rows as &$r) {
     foreach (['id', 'credits', 'capacity', 'review_count', 'seats_left'] as $k) $r[$k] = (int) $r[$k];

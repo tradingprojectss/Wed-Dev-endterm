@@ -15,7 +15,6 @@ if ($rating === null) $e['rating'] = 'Rating must be from 1 to 5';
 if (len($comment) > 500) $e['comment'] = 'Comment is too long (max 500 characters)';
 if ($e) fail('Please fix the highlighted fields.', 422, $e);
 
-// Business rule: only students with a confirmed enrollment can review the course.
 if (!q('SELECT 1 FROM enrollments WHERE user_id = ? AND course_id = ? AND status = "confirmed"', [$me['id'], $courseId])->fetchColumn()) {
     fail('Only students with a confirmed enrollment can review this course.', 403);
 }

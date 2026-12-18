@@ -1,9 +1,4 @@
 <?php
-/**
- * UniHub API tests (CLI).  Usage:  php tests/run_tests.php [base_url]
- * Default base URL: http://127.0.0.1:8000/backend/api
- * Run on a freshly seeded DB (schema.sql + seed.sql). Creates its own temporary users/courses.
- */
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8000/backend/api', '/');
 $pass = 0; $fail = 0;
 

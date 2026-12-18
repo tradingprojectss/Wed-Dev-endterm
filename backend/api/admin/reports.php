@@ -4,13 +4,8 @@ require __DIR__ . '/../../lib/bootstrap.php';
 allow(['GET']);
 require_admin();
 
-/*
- * Admin statistics. Every query below is shown in the admin panel (Dashboard / Reports).
- * They cover: multi-table JOIN, LEFT JOIN, subqueries, COUNT/AVG/SUM/MAX, GROUP BY, HAVING, date-based filtering.
- */
 $A = ACTIVE_STATUSES;
 
-// KPIs (aggregate subqueries)
 $kpi = q("SELECT (SELECT COUNT(*) FROM users WHERE role_id = (SELECT id FROM roles WHERE name = 'student')) AS students,
                  (SELECT COUNT(*) FROM courses) AS courses,
                  (SELECT COUNT(*) FROM enrollments) AS enrollments,
@@ -18,7 +13,6 @@ $kpi = q("SELECT (SELECT COUNT(*) FROM users WHERE role_id = (SELECT id FROM rol
                  (SELECT ROUND(AVG(rating), 2) FROM reviews) AS avg_rating,
                  (SELECT COUNT(*) FROM messages) AS messages")->fetch();
 
-// R1: enrollments, credits and students per faculty — 4 tables, COUNT + SUM + COUNT DISTINCT, GROUP BY
 $byFaculty = q("SELECT f.name AS faculty, COUNT(e.id) AS enrollments, COUNT(DISTINCT e.user_id) AS students, COALESCE(SUM(c.credits), 0) AS credits
                   FROM faculties f
                   LEFT JOIN courses c     ON c.faculty_id = f.id
@@ -26,7 +20,6 @@ $byFaculty = q("SELECT f.name AS faculty, COUNT(e.id) AS enrollments, COUNT(DIST
                  GROUP BY f.id, f.name
                  ORDER BY enrollments DESC")->fetchAll();
 
-// R2: top teachers by average rating — LEFT JOIN, AVG, COUNT, GROUP BY, HAVING
 $topTeachers = q("SELECT t.full_name AS teacher, f.name AS faculty, COUNT(DISTINCT c.id) AS courses,
                          COUNT(r.id) AS reviews, ROUND(AVG(r.rating), 2) AS avg_rating
                     FROM teachers t
@@ -38,7 +31,6 @@ $topTeachers = q("SELECT t.full_name AS teacher, f.name AS faculty, COUNT(DISTIN
                    ORDER BY avg_rating DESC, reviews DESC
                    LIMIT 5")->fetchAll();
 
-// R3: course fill rate + date of the latest enrollment — JOIN, LEFT JOIN, SUM, MAX, subquery-free GROUP BY
 $fill = q("SELECT c.code, c.title, c.capacity, COUNT(e.id) AS taken,
                   ROUND(COUNT(e.id) / c.capacity * 100) AS fill_percent,
                   MAX(e.created_at) AS last_enrollment
@@ -47,7 +39,6 @@ $fill = q("SELECT c.code, c.title, c.capacity, COUNT(e.id) AS taken,
             GROUP BY c.id, c.code, c.title, c.capacity
             ORDER BY fill_percent DESC, c.code")->fetchAll();
 
-// R4: courses nobody has enrolled in (anti-join with LEFT JOIN ... IS NULL)
 $empty = q("SELECT c.code, c.title, f.name AS faculty
               FROM courses c
               JOIN faculties f ON f.id = c.faculty_id
@@ -55,7 +46,6 @@ $empty = q("SELECT c.code, c.title, f.name AS faculty
              WHERE e.id IS NULL
              ORDER BY c.code")->fetchAll();
 
-// R5: enrollments per month for the last 6 months (date-based) with status split
 $monthly = q("SELECT DATE_FORMAT(created_at, '%Y-%m') AS month, COUNT(*) AS total,
                      SUM(status = 'confirmed') AS confirmed, SUM(status = 'pending') AS pending,
                      SUM(status IN ('cancelled', 'rejected')) AS closed
@@ -64,7 +54,6 @@ $monthly = q("SELECT DATE_FORMAT(created_at, '%Y-%m') AS month, COUNT(*) AS tota
                GROUP BY month
                ORDER BY month")->fetchAll();
 
-// R6: most active students — those with more active courses than the average student (subquery in HAVING)
 $busy = q("SELECT CONCAT(u.first_name, ' ', u.last_name) AS student, u.email, COUNT(e.id) AS active_courses, SUM(c.credits) AS credits
              FROM users u
              JOIN enrollments e ON e.user_id = u.id AND e.status IN $A
@@ -74,7 +63,6 @@ $busy = q("SELECT CONCAT(u.first_name, ' ', u.last_name) AS student, u.email, CO
             ORDER BY active_courses DESC, credits DESC
             LIMIT 8")->fetchAll();
 
-// R7: status breakdown
 $status = q("SELECT status, COUNT(*) AS total FROM enrollments GROUP BY status ORDER BY total DESC")->fetchAll();
 
 $ints = function (array $rows, array $keys): array {

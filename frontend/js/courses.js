@@ -1,6 +1,3 @@
-/* courses.js — catalog: search, filters, sorting and pagination are done by the PHP API (SQL),
-   the page updates without reloading (Fetch + JSON). */
-
 UI.ready(async function () {
   const form = $('#filters');
   const grid = $('#results');
@@ -9,7 +6,6 @@ UI.ready(async function () {
   const params = new URLSearchParams(location.search);
   let page = 1, requestId = 0;
 
-  // Filters come from the database (faculties) — loaded with AJAX
   try {
     const meta = await API.get('meta.php');
     form.faculty_id.innerHTML = '<option value="">All faculties</option>' +
@@ -23,7 +19,7 @@ UI.ready(async function () {
   if (params.get('faculty_id')) form.faculty_id.value = params.get('faculty_id');
 
   async function load() {
-    const id = ++requestId;                      // ignore answers of outdated requests (fast typing)
+    const id = ++requestId;
     UI.loading(grid, 'Loading courses…');
     count.textContent = '';
     try {

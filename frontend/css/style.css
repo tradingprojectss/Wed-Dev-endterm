@@ -1,6 +1,3 @@
-/* style.css — UniHub University
-   Palette: deep navy ink, warm paper, terracotta accent, teal secondary. */
-
 :root {
   --ink: #14213d;
   --ink-soft: #4a5570;
@@ -20,7 +17,6 @@
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -54,7 +50,6 @@ ul { padding-left: 1.2em; }
 .lead-sm { font-size: 1.05rem; color: var(--ink-soft); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
   padding: .65rem 1.2rem;
@@ -83,7 +78,6 @@ ul { padding-left: 1.2em; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; background: transparent; color: var(--ink); }
 .btn-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
 
-/* ---------- Header / navigation ---------- */
 .site-header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; line-height: 1; }
@@ -95,7 +89,6 @@ ul { padding-left: 1.2em; }
 .nav .btn { margin-left: .35rem; }
 .nav-toggle { display: none; background: none; border: 2px solid var(--line); border-radius: 8px; font-size: 1.3rem; padding: .2rem .6rem; cursor: pointer; color: var(--ink); }
 
-/* ---------- Hero ---------- */
 .hero { padding: 4rem 0 3rem; background:
   radial-gradient(circle at 85% 20%, rgba(224, 168, 46, .25), transparent 40%),
   radial-gradient(circle at 10% 90%, rgba(42, 111, 107, .15), transparent 45%); }
@@ -109,7 +102,6 @@ ul { padding-left: 1.2em; }
 .cta-band p { color: #cfd6e6; }
 .cta-band .btn-primary:hover { background: #fff; color: var(--ink); border-color: #fff; }
 
-/* ---------- Grid & cards ---------- */
 .grid { display: grid; gap: 1.5rem; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -145,12 +137,10 @@ ul { padding-left: 1.2em; }
 
 .empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius); }
 
-/* ---------- Page header ---------- */
 .page-head { padding: 2.5rem 0 1.5rem; }
 .page-head p { color: var(--ink-soft); max-width: 40em; margin: 0; }
 .breadcrumb { font-size: .9rem; margin: 1.5rem 0 1rem; color: var(--ink-soft); }
 
-/* ---------- Forms ---------- */
 .field { margin-bottom: 1.1rem; }
 .field label, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; font-size: .95rem; }
 .field .opt { font-weight: 400; color: var(--ink-soft); }
@@ -188,14 +178,12 @@ input[type="checkbox"] { width: auto; margin-right: .5rem; accent-color: var(--a
 .demo-box { margin-top: 1.2rem; padding: .8rem 1rem; background: #f1ece2; border-radius: 10px; font-size: .85rem; }
 .demo-box code { background: #fff; padding: 0 .35rem; border-radius: 4px; }
 
-/* ---------- Catalog filters ---------- */
 .filters { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; align-items: end; }
 .filters .field { margin: 0; }
 .filters-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; }
 .filters-foot .check label { align-items: center; }
 .result-count { font-weight: 600; margin: 0 0 1rem; }
 
-/* ---------- Details ---------- */
 .details { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: start; }
 .details-img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.2rem; }
 .details-side { position: sticky; top: 90px; }
@@ -211,7 +199,6 @@ input[type="checkbox"] { width: auto; margin-right: .5rem; accent-color: var(--a
 .plain { list-style: none; padding: 0; margin: 0; font-size: .95rem; }
 .plain li { padding: .15rem 0; }
 
-/* ---------- Enrollment & confirmation ---------- */
 .enroll-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start; padding-bottom: 3rem; }
 .enroll-layout .summary img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
 .panel { padding: 1.5rem; }
@@ -222,7 +209,6 @@ input[type="checkbox"] { width: auto; margin-right: .5rem; accent-color: var(--a
 @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
 .success-card .btn-row { justify-content: center; }
 
-/* ---------- Profile ---------- */
 .profile-layout { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: start; padding-bottom: 3rem; }
 .profile-card { padding: 1.75rem; text-align: center; }
 .avatar-lg { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 4px solid var(--paper); box-shadow: var(--shadow); }
@@ -236,7 +222,6 @@ input[type="checkbox"] { width: auto; margin-right: .5rem; accent-color: var(--a
 .inline { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
 .inline select { width: auto; }
 
-/* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 table { width: 100%; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--line); font-size: .92rem; white-space: nowrap; }
@@ -246,7 +231,6 @@ table { width: 100%; border-collapse: collapse; }
 .table-wrap select { padding: .3rem .5rem; width: auto; }
 .empty-cell { text-align: center; color: var(--ink-soft); padding: 1.5rem !important; }
 
-/* ---------- Timetable ---------- */
 .timetable { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; }
 .day-col { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; min-height: 160px; }
 .day-col h3 { font-size: 1rem; border-bottom: 2px solid var(--gold); padding-bottom: .4rem; }
@@ -256,7 +240,6 @@ table { width: 100%; border-collapse: collapse; }
 .lesson small { color: var(--ink-soft); }
 .lesson.status-pending { background: #fdf3da; border-left-color: var(--gold); }
 
-/* ---------- News ---------- */
 .chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .chip { padding: .4rem 1rem; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; color: var(--ink); }
 .chip:hover { border-color: var(--ink); }
@@ -264,7 +247,6 @@ table { width: 100%; border-collapse: collapse; }
 details summary { cursor: pointer; color: var(--accent-dark); font-weight: 600; }
 details p { margin-top: .6rem; color: var(--ink-soft); }
 
-/* ---------- About ---------- */
 .timeline { list-style: none; padding: 0; border-left: 3px solid var(--gold); margin-left: .5rem; }
 .timeline li { padding: 0 0 1.4rem 1.4rem; position: relative; }
 .timeline li::before { content: ''; position: absolute; left: -9px; top: .35rem; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--paper); }
@@ -272,7 +254,6 @@ details p { margin-top: .6rem; color: var(--ink-soft); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
 .prose { max-width: 46em; }
 
-/* ---------- Admin ---------- */
 .admin-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; padding: 2rem 0 3rem; align-items: start; }
 .sidebar { background: var(--ink); border-radius: var(--radius); padding: 1rem; position: sticky; top: 90px; }
 .sidebar h2 { color: #fff; font-size: 1.1rem; padding: .3rem .6rem .8rem; margin: 0; }
@@ -296,7 +277,6 @@ dialog::backdrop { background: rgba(20, 33, 61, .55); }
 dialog form { padding: 1.5rem; max-height: 92vh; overflow-y: auto; }
 dialog h2 { margin-bottom: 1rem; }
 
-/* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #cfd6e6; margin-top: 3rem; padding: 2.5rem 0 1.2rem; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { color: var(--gold); text-decoration: underline; }
@@ -306,14 +286,12 @@ dialog h2 { margin-bottom: 1rem; }
 .site-footer .muted { color: #9aa5c0; }
 .copyright { border-top: 1px solid rgba(255, 255, 255, .15); margin: 1.8rem 0 0; padding-top: 1rem; font-size: .85rem; text-align: center; color: #9aa5c0; }
 
-/* ---------- Toasts ---------- */
 #toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 100; }
 .toast { background: var(--ink); color: #fff; padding: .75rem 1.1rem; border-radius: 10px; box-shadow: var(--shadow); animation: slide .3s ease; transition: opacity .3s; }
 .toast-ok { border-left: 5px solid var(--ok); }
 .toast.hide { opacity: 0; }
 @keyframes slide { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ---------- Responsive: tablet ---------- */
 @media (max-width: 1020px) {
   .nav-toggle { display: block; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--card); border-bottom: 1px solid var(--line); padding: .5rem 1rem 1rem; display: none; box-shadow: var(--shadow); }
@@ -326,7 +304,6 @@ dialog h2 { margin-bottom: 1rem; }
   .filters .field:first-child { grid-column: 1 / -1; }
 }
 
-/* ---------- Responsive: mobile ---------- */
 @media (max-width: 760px) {
   .hero { padding: 2.5rem 0 2rem; }
   .hero-inner, .details, .enroll-layout, .profile-layout, .two-col, .admin-layout { grid-template-columns: 1fr; }
@@ -347,7 +324,6 @@ dialog h2 { margin-bottom: 1rem; }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- Added for the PHP/AJAX version ---------- */
 .spinner { display: inline-block; width: 1.1em; height: 1.1em; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -.2em; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .loading { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--ink-soft); font-weight: 500; }

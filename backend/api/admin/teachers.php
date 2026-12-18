@@ -23,7 +23,7 @@ if (method() === 'DELETE') {
     try {
         q('DELETE FROM teachers WHERE id = ?', [$id]);
     } catch (PDOException $ex) {
-        if ($ex->getCode() === '23000') fail('This teacher still has courses and cannot be deleted.', 409);   // foreign key
+        if ($ex->getCode() === '23000') fail('This teacher still has courses and cannot be deleted.', 409);
         throw $ex;
     }
     audit((int) $me['id'], 'delete', 'teacher', $id);

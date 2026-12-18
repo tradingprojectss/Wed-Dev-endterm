@@ -1,7 +1,4 @@
-/* contact.js — contact form (POST to PHP) and the news page (tag filter + pagination without reload) */
-
 UI.ready(function (user) {
-  /* ----- Contact form ----- */
   const form = $('#contact-form');
   if (form) {
     if (user) { form.full_name.value = user.first_name + ' ' + user.last_name; form.email.value = user.email; }
@@ -30,7 +27,6 @@ UI.ready(function (user) {
     });
   }
 
-  /* ----- News page ----- */
   const grid = $('#news-grid');
   if (grid) {
     const bar = $('#news-tags'), pager = $('#pager');

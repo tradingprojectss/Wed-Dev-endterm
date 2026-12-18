@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "frontend",
+  "rewrites": [
+    {
+      "source": "/backend/:path*",
+      "destination": "https://unihub-production-72ffe0b5.up.railway.app/backend/:path*"
+    }
+  ]
+}

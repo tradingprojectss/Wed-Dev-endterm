@@ -15,7 +15,6 @@ if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
 if ($file['size'] > $GLOBALS['config']['max_upload']) {
     fail('Image is too large (max 2 MB).', 422, ['avatar' => 'Photo must be smaller than 2 MB']);
 }
-// Check the real content type, not the file name sent by the browser.
 $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
 $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'][$mime] ?? null;
 if (!$ext || @getimagesize($file['tmp_name']) === false) {
@@ -26,7 +25,7 @@ $dir = $GLOBALS['config']['upload_dir'];
 if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
     throw new RuntimeException('Cannot create upload directory');
 }
-$name = bin2hex(random_bytes(16)) . '.' . $ext;                 // random name: no user-controlled path
+$name = bin2hex(random_bytes(16)) . '.' . $ext;
 if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) {
     throw new RuntimeException('Cannot save uploaded file');
 }

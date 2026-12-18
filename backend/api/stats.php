@@ -3,7 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/../lib/bootstrap.php';
 allow(['GET']);
 
-// Public numbers for the home page (aggregate queries).
 $row = q(
     "SELECT (SELECT COUNT(*) FROM courses) AS courses,
             (SELECT COUNT(*) FROM faculties) AS faculties,

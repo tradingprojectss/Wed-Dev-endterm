@@ -1,6 +1,3 @@
-/* admin.js — admin panel. Every section talks to a PHP endpoint under backend/api/admin/ (JSON over Fetch).
-   The server checks the admin role on every call; this page only hides what a student should not see. */
-
 UI.ready(function (me) {
   const content = $('#admin-content');
   const tabs = $$('[data-tab]');
@@ -21,11 +18,9 @@ UI.ready(function (me) {
     try { await fn(); } catch (e) { UI.error(el, e.message, () => guarded(el, fn)); }
   }
 
-  /* ================= Dialog form builder (used for create / edit) ================= */
   function openForm({ title, fields, values, onSave }) {
     values = values || {};
     $('#dialog-title').textContent = title;
-    // Fresh <form> on every open, so old event listeners from a previous dialog cannot interfere
     const fresh = dform.cloneNode(false);
     dform.replaceWith(fresh);
     dform = fresh;
@@ -69,7 +64,6 @@ UI.ready(function (me) {
 
   const req = msg => v => !v ? msg : '';
 
-  /* ================= Dashboard + Reports ================= */
   let reportCache = null;
   async function loadReports() { reportCache = await API.get('admin/reports.php'); return reportCache; }
 
@@ -108,7 +102,6 @@ UI.ready(function (me) {
     });
   }
 
-  /* ================= Users ================= */
   async function users() {
     const s = state.users;
     await guarded(content, async () => {
@@ -127,7 +120,6 @@ UI.ready(function (me) {
     });
   }
 
-  /* ================= Courses (full CRUD) ================= */
   async function courses() {
     const s = state.courses;
     await guarded(content, async () => {
@@ -178,7 +170,6 @@ UI.ready(function (me) {
     } catch (e) { UI.toast(e.message, 'error'); }
   }
 
-  /* ================= Teachers (CRUD) ================= */
   async function teachers() {
     const s = state.teachers;
     await guarded(content, async () => {
@@ -212,7 +203,6 @@ UI.ready(function (me) {
     } catch (e) { UI.toast(e.message, 'error'); }
   }
 
-  /* ================= News (CRUD) ================= */
   async function news() {
     const s = state.news;
     await guarded(content, async () => {
@@ -243,7 +233,6 @@ UI.ready(function (me) {
     });
   }
 
-  /* ================= Enrollments (status changes) ================= */
   async function enrollments() {
     const s = state.enrollments;
     await guarded(content, async () => {
@@ -260,7 +249,6 @@ UI.ready(function (me) {
     });
   }
 
-  /* ================= Tabs and event delegation ================= */
   const views = { dashboard, reports, users, courses, teachers, news, enrollments };
   function show(name) {
     if (!views[name]) name = 'dashboard';
@@ -282,7 +270,7 @@ UI.ready(function (me) {
     const del = async (label, endpoint, id, reload) => {
       if (!confirm('Delete this ' + label + '? This cannot be undone.')) return;
       try { await API.del(endpoint, { id: Number(id) }); UI.toast(label.charAt(0).toUpperCase() + label.slice(1) + ' deleted'); reload(); }
-      catch (err) { UI.toast(err.message, 'error'); }       // e.g. "course has enrollments" (409) comes from PHP
+      catch (err) { UI.toast(err.message, 'error'); }
     };
     if (d.deleteCourse) del('course', 'admin/courses.php', d.deleteCourse, courses);
     if (d.deleteTeacher) del('teacher', 'admin/teachers.php', d.deleteTeacher, teachers);

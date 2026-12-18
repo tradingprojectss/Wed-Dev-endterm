@@ -1,5 +1,3 @@
-/* faculties.js — faculty cards come from the database (with course counts) */
-
 UI.ready(async function () {
   const grid = $('#faculty-grid');
   UI.loading(grid);

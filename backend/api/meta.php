@@ -3,7 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/../lib/bootstrap.php';
 allow(['GET']);
 
-// Reference data for filters and forms. Faculties come with a course count (LEFT JOIN + COUNT + GROUP BY).
 $faculties = q(
     'SELECT f.id, f.name, f.slug, f.description, f.icon, COUNT(c.id) AS course_count
        FROM faculties f LEFT JOIN courses c ON c.faculty_id = f.id
@@ -20,7 +19,7 @@ $out = [
     'tags'       => ['Admissions', 'Research', 'Campus', 'Events'],
 ];
 $u = current_user();
-if ($u && $u['role'] === 'admin') {            // only admins need these lists
+if ($u && $u['role'] === 'admin') {
     $out['rooms']    = q('SELECT id, name, building FROM rooms ORDER BY name')->fetchAll();
     $out['teachers'] = q('SELECT id, full_name FROM teachers ORDER BY full_name')->fetchAll();
 }

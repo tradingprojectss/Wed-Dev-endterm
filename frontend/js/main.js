@@ -1,9 +1,6 @@
-/* main.js — shared layout (header / footer), helpers, route guards and the home page.
-   To rename the university, change SITE below. */
-
 const SITE = { name: 'UniHub University', short: 'UniHub', year: 2026 };
 
-const ROOT = document.body.dataset.root || '';      // '' for root pages, '../' for pages/
+const ROOT = document.body.dataset.root || '';
 const PAGE = document.body.dataset.page || '';
 const ROOT_FILES = ['index.html', 'login.html', 'register.html', 'profile.html', 'admin.html'];
 
@@ -14,12 +11,10 @@ function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// Build a link that works from both the root and the pages/ folder
 function url(file) {
   return ROOT_FILES.includes(file.split('?')[0]) ? ROOT + file : ROOT + 'pages/' + file;
 }
 
-/* ---------- Session state (loaded once from PHP: who is logged in + CSRF token) ---------- */
 const App = { user: null, blocked: false };
 
 const READY = (async function () {
@@ -31,7 +26,6 @@ const READY = (async function () {
     App.loadError = e;
   }
 
-  // Backend unreachable: show a clear message instead of redirecting to the login page
   if (App.loadError) {
     App.blocked = true;
     UI.renderHeader();
@@ -41,7 +35,6 @@ const READY = (async function () {
     return false;
   }
 
-  // Route guards: data-guard="auth" | "admin" | "guest" (the server checks permissions again on every request)
   const guard = document.body.dataset.guard;
   const here = (ROOT ? 'pages/' : '') + location.pathname.split('/').pop() + location.search;
   if ((guard === 'auth' || guard === 'admin') && !App.user) {
@@ -58,9 +51,7 @@ const READY = (async function () {
   return !App.blocked;
 })();
 
-/* ---------- UI helpers ---------- */
 const UI = {
-  // Runs a page script after the session is known (and only if the guard did not redirect)
   ready(fn) { READY.then(ok => { if (ok) return fn(App.user); }); },
 
   stars(rating) {
@@ -109,7 +100,6 @@ const UI = {
       '</div></article>';
   },
 
-  /* Loading / error / empty states used by every AJAX section */
   loading(el, text) {
     el.innerHTML = '<div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> ' + esc(text || 'Loading…') + '</div>';
   },
@@ -129,7 +119,6 @@ const UI = {
     container.innerHTML = '<div class="empty"><h2>' + esc(text) + '</h2><p><a class="btn" href="' + url('courses.html') + '">Back to courses</a></p></div>';
   },
 
-  /* Pagination bar: meta = {page, pages, total} */
   pager(el, meta, onPage) {
     if (!meta || meta.pages <= 1) { el.innerHTML = ''; return; }
     let html = '<button type="button" class="chip" data-p="' + (meta.page - 1) + '"' + (meta.page <= 1 ? ' disabled' : '') + '>← Prev</button>';
@@ -160,7 +149,7 @@ const UI = {
   },
 
   async logout() {
-    try { await API.post('auth/logout.php', {}); } catch (e) { /* session may already be gone */ }
+    try { await API.post('auth/logout.php', {}); } catch (e) {  }
     location.href = url('login.html') + '?loggedout=1';
   },
 
@@ -224,7 +213,6 @@ const UI = {
   }
 };
 
-/* ---------- Home page ---------- */
 UI.ready(async function (user) {
   if (PAGE !== 'home') return;
 
@@ -239,7 +227,6 @@ UI.ready(async function (user) {
     if (bottom) { bottom.textContent = 'My profile'; bottom.href = url('profile.html'); }
   }
 
-  // Three independent AJAX blocks: a failure in one does not break the others
   API.get('stats.php').then(d => {
     $$('[data-stat]').forEach(el => { el.textContent = d.stats[el.dataset.stat]; });
   }).catch(() => { $$('[data-stat]').forEach(el => { el.textContent = '–'; }); });

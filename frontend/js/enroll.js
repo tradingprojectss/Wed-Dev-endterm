@@ -1,6 +1,3 @@
-/* enroll.js — enrollment form (enroll.html) and confirmation page (confirmation.html) */
-
-/* ---------- Enrollment form ---------- */
 UI.ready(async function (user) {
   if (PAGE !== 'enroll') return;
   const wrap = $('#enroll-wrap');
@@ -57,12 +54,11 @@ UI.ready(async function (user) {
       location.href = 'confirmation.html?id=' + r.id;
     } catch (err) {
       Validator.busy(form, false);
-      Validator.applyServerErrors(form, err);       // seats / duplicate / schedule-conflict messages come from PHP
+      Validator.applyServerErrors(form, err);
     }
   });
 });
 
-/* ---------- Confirmation ---------- */
 UI.ready(async function () {
   if (PAGE !== 'confirmation') return;
   const box = $('#confirmation');

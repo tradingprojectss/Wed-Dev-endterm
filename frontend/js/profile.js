@@ -1,5 +1,3 @@
-/* profile.js — personal account: details, edit form (with photo upload), enrollment history */
-
 UI.ready(function (initialUser) {
   let user = initialUser;
   const nameRe = /^[\p{L}][\p{L}\s'-]{1,59}$/u;
@@ -50,7 +48,6 @@ UI.ready(function (initialUser) {
     } catch (err) { UI.toast(err.message, 'error'); }
   });
 
-  /* ----- Edit profile ----- */
   function openForm(open) {
     form.hidden = !open;
     view.hidden = open;
@@ -96,7 +93,7 @@ UI.ready(function (initialUser) {
       if (file) {
         const fd = new FormData();
         fd.append('avatar', file);
-        await API.upload('avatar.php', fd);           // multipart upload, validated again on the server
+        await API.upload('avatar.php', fd);
       }
       const body = { first_name: form.first_name.value, last_name: form.last_name.value, phone: form.phone.value, dob: form.dob.value };
       if (form.new_password.value) {

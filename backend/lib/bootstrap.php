@@ -1,19 +1,12 @@
 <?php
 declare(strict_types=1);
 
-/**
- * bootstrap.php — included by every API endpoint.
- * Sets up: error handling, session, JSON helpers, PDO, authentication and CSRF checks.
- */
-
 $GLOBALS['config'] = require __DIR__ . '/../config/config.php';
 
-ini_set('display_errors', '0');            // never leak PHP errors to the client
+ini_set('display_errors', '0');
 error_reporting(E_ALL);
 
 require_once __DIR__ . '/validation.php';
-
-/* ---------------------------------------------------------------- JSON */
 
 function json_out(array $data, int $status = 200): never
 {
@@ -25,7 +18,6 @@ function json_out(array $data, int $status = 200): never
     exit;
 }
 
-/** Error response: {ok:false, error:"...", fields:{field:"message"}} */
 function fail(string $message, int $status = 400, array $fields = []): never
 {
     $out = ['ok' => false, 'error' => $message];
@@ -34,8 +26,6 @@ function fail(string $message, int $status = 400, array $fields = []): never
     }
     json_out($out, $status);
 }
-
-/* ------------------------------------------------------- error handling */
 
 set_exception_handler(function (Throwable $e): void {
     error_log('[unihub] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
@@ -48,8 +38,6 @@ set_exception_handler(function (Throwable $e): void {
     exit;
 });
 
-/* -------------------------------------------------------------- session */
-
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -58,13 +46,11 @@ session_name('UNIHUBSESSID');
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/',
-    'httponly' => true,                                   // JS cannot read the cookie
+    'httponly' => true,
     'samesite' => 'Lax',
     'secure'   => !empty($_SERVER['HTTPS']),
 ]);
 session_start();
-
-/* ------------------------------------------------------------------ PDO */
 
 function db(): PDO
 {
@@ -76,7 +62,7 @@ function db(): PDO
             $pdo = new PDO($dsn, $c['user'], $c['pass'], [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,    // real prepared statements
+                PDO::ATTR_EMULATE_PREPARES   => false,
             ]);
         } catch (PDOException $e) {
             error_log('[unihub] DB connection failed: ' . $e->getMessage());
@@ -86,15 +72,12 @@ function db(): PDO
     return $pdo;
 }
 
-/** Run a prepared statement and return it. */
 function q(string $sql, array $params = []): PDOStatement
 {
     $stmt = db()->prepare($sql);
     $stmt->execute($params);
     return $stmt;
 }
-
-/* -------------------------------------------------------------- request */
 
 function method(): string
 {
@@ -112,7 +95,6 @@ function allow(array $methods): void
     }
 }
 
-/** Request body as an array (JSON body, or form fields). */
 function body(): array
 {
     static $data = null;
@@ -134,8 +116,6 @@ function body(): array
     return $data = $_POST;
 }
 
-/* ----------------------------------------------------------------- CSRF */
-
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf'])) {
@@ -152,8 +132,6 @@ function verify_csrf(): void
     }
 }
 
-/* ------------------------------------------------------------- auth/RBAC */
-
 function current_user(): ?array
 {
     static $user = false;
@@ -169,7 +147,7 @@ function current_user(): ?array
            FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?',
         [$id]
     )->fetch();
-    if (!$row) {                         // account was deleted while logged in
+    if (!$row) {
         $_SESSION = [];
         return $user = null;
     }
@@ -185,7 +163,6 @@ function require_login(): array
     return $u;
 }
 
-/** Role check is done on the server for every protected operation. */
 function require_admin(): array
 {
     $u = require_login();
@@ -200,5 +177,4 @@ function audit(?int $userId, string $action, string $entity, ?int $entityId): vo
     q('INSERT INTO audit_log (user_id, action, entity, entity_id) VALUES (?, ?, ?, ?)', [$userId, $action, $entity, $entityId]);
 }
 
-/** Active = takes a seat. */
 const ACTIVE_STATUSES = "('pending','confirmed')";

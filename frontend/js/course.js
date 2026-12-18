@@ -1,5 +1,3 @@
-/* course.js — course details page (pages/course.html?id=...): data, schedule, reviews, enroll button, review form */
-
 UI.ready(async function (user) {
   const box = $('#course');
   const id = new URLSearchParams(location.search).get('id');
@@ -71,7 +69,6 @@ UI.ready(async function (user) {
       action + '</div></aside></div>' +
       '<section class="section"><h2>More in ' + esc(c.faculty) + '</h2><div class="grid grid-3" id="related"></div></section>';
 
-    // Related courses: a second, independent AJAX request
     const related = $('#related');
     API.get('courses.php', { faculty_id: c.faculty_id, per_page: 4 }).then(d => {
       const list = d.courses.filter(x => x.id !== c.id).slice(0, 3);
@@ -90,7 +87,7 @@ UI.ready(async function (user) {
         try {
           await API.post('reviews.php', { course_id: c.id, rating: Number(form.rating.value), comment: form.comment.value });
           UI.toast('Thank you for your review!');
-          load();                                   // re-render with the new review and rating
+          load();
         } catch (err) {
           Validator.busy(form, false);
           Validator.applyServerErrors(form, err);

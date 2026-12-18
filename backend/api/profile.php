@@ -25,7 +25,6 @@ $newHash = null;
 if ($new !== '') {
     if ($p = password_problem($new)) $e['new_password'] = $p;
     if ($conf !== $new) $e['confirm'] = 'Passwords do not match';
-    // The current password is required to change the password (protects a hijacked session).
     $hash = q('SELECT password_hash FROM users WHERE id = ?', [$me['id']])->fetchColumn();
     if ($cur === '') $e['current_password'] = 'Enter your current password';
     elseif (!password_verify($cur, (string) $hash)) $e['current_password'] = 'Current password is incorrect';
@@ -33,7 +32,6 @@ if ($new !== '') {
 }
 if ($e) fail('Please fix the highlighted fields.', 422, $e);
 
-// Always updates the logged-in user's own row: the id comes from the session, never from the request.
 if ($newHash) {
     q('UPDATE users SET first_name=?, last_name=?, phone=?, dob=?, password_hash=? WHERE id=?',
       [$first, $last, $phone ?: null, $dob ?: null, $newHash, $me['id']]);

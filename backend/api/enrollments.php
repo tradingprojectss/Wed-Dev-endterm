@@ -5,9 +5,7 @@ allow(['GET', 'POST']);
 
 $me = require_login();
 
-/* ------------------------------------------------ GET: my enrollments */
 if (method() === 'GET') {
-    // Ownership: the query always filters by the logged-in user's id, so users only see their own rows.
     $sql = "SELECT e.id, e.course_id, e.group_label, e.format, e.comment, e.status, e.created_at,
                    c.code, c.title, c.credits, s.name AS semester
               FROM enrollments e
@@ -22,7 +20,6 @@ if (method() === 'GET') {
     json_out(['ok' => true, 'enrollments' => $rows]);
 }
 
-/* ------------------------------------------- POST: create enrollment */
 $in = body();
 $courseId = int_in($in['course_id'] ?? null, 1, 4294967295);
 $group  = clean_line($in['group_label'] ?? '');
@@ -41,10 +38,6 @@ if (len($comment) > 300) $e['comment'] = 'Comment is too long (max 300 character
 if (!$agree) $e['agree'] = 'You must accept the enrollment rules';
 if ($e) fail('Please fix the highlighted fields.', 422, $e);
 
-/*
- * TRANSACTION: check seats + duplicates + schedule conflicts, then insert.
- * SELECT ... FOR UPDATE locks the course row, so two students cannot take the last seat at the same time.
- */
 $pdo = db();
 $pdo->beginTransaction();
 try {
@@ -65,7 +58,6 @@ try {
         fail('Sorry, this course is full.', 409);
     }
 
-    // Schedule conflict: another active course of this user on the same weekday with overlapping time (self-join on course_schedule)
     $clash = q(
         "SELECT c2.code, c2.title
            FROM course_schedule new_s

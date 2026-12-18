@@ -40,7 +40,7 @@ try {
         ['student', $first, $last, $email, password_hash($pass, PASSWORD_DEFAULT), $phone ?: null, $dob ?: null]
     );
 } catch (PDOException $ex) {
-    if ($ex->getCode() === '23000') {            // race: same email registered a moment ago (UNIQUE key)
+    if ($ex->getCode() === '23000') {
         fail('Please fix the highlighted fields.', 422, ['email' => 'This email is already registered']);
     }
     throw $ex;

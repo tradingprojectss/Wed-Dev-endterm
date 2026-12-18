@@ -1,6 +1,3 @@
-/* validation.js — reusable form validation helpers.
-   Each form defines a "rules" object: { fieldName: (value, form, input) => 'error message' | '' } */
-
 const Validator = (function () {
   const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -10,14 +7,12 @@ const Validator = (function () {
     return digits >= 10 && digits <= 15;
   }
 
-  // Returns '' when the password is OK, otherwise a message
   function passwordProblem(pw) {
     if (pw.length < 8) return 'Password must be at least 8 characters long';
     if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password must contain letters and digits';
     return '';
   }
 
-  // Returns '' for an empty or valid date (YYYY-MM-DD), otherwise a message
   function dateProblem(v, minAge) {
     if (!v) return '';
     const d = new Date(v + 'T00:00:00');
@@ -58,7 +53,7 @@ const Validator = (function () {
 
   function valueOf(input) {
     if (input.type === 'checkbox') return input.checked;
-    if (input.type === 'password') return input.value;      // do not trim passwords
+    if (input.type === 'password') return input.value;
     if (input.type === 'file') return input.files && input.files[0] ? input.files[0] : null;
     return input.value.trim();
   }
@@ -72,7 +67,6 @@ const Validator = (function () {
     return true;
   }
 
-  // Validate every field in `rules`; focus the first invalid one.
   function validate(form, rules) {
     let ok = true, first = null;
     Object.keys(rules).forEach(name => {
@@ -85,7 +79,6 @@ const Validator = (function () {
     return ok;
   }
 
-  // Re-check a field when the user leaves it / changes it (after the first failed submit)
   function live(form, rules) {
     const handler = e => {
       const name = e.target.name;
@@ -116,7 +109,6 @@ const Validator = (function () {
     if (box) box.remove();
   }
 
-  // Show the errors returned by the PHP server ({fields: {name: message}}) next to the matching inputs
   function applyServerErrors(form, err) {
     hideAlert(form);
     let focused = false;
@@ -130,7 +122,6 @@ const Validator = (function () {
     showAlert(form, err.message || 'Something went wrong. Please try again.');
   }
 
-  // Disable the submit button while a request is running (prevents double submits)
   function busy(form, on) {
     const btn = form.querySelector('[type=submit]');
     if (!btn) return;

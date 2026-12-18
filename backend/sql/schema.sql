@@ -1,17 +1,12 @@
--- UniHub University — database schema (MySQL 8 / MariaDB 10.4+)
--- 14 related tables. Run: mysql -u root -p < backend/sql/schema.sql
-
 DROP DATABASE IF EXISTS unihub;
 CREATE DATABASE unihub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE unihub;
 
--- 1. roles ---------------------------------------------------------------
 CREATE TABLE roles (
   id   TINYINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   name VARCHAR(20) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
--- 2. users ---------------------------------------------------------------
 CREATE TABLE users (
   id            INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   role_id       TINYINT UNSIGNED NOT NULL,
@@ -26,16 +21,14 @@ CREATE TABLE users (
   CONSTRAINT fk_users_role FOREIGN KEY (role_id) REFERENCES roles(id)
 ) ENGINE=InnoDB;
 
--- 3. faculties -----------------------------------------------------------
 CREATE TABLE faculties (
   id          TINYINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   name        VARCHAR(80)  NOT NULL UNIQUE,
-  slug        VARCHAR(20)  NOT NULL UNIQUE,           -- used for the course image
+  slug        VARCHAR(20)  NOT NULL UNIQUE,
   description VARCHAR(255) NOT NULL,
   icon        VARCHAR(10)  NOT NULL DEFAULT ''
 ) ENGINE=InnoDB;
 
--- 4. teachers ------------------------------------------------------------
 CREATE TABLE teachers (
   id         INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   faculty_id TINYINT UNSIGNED NOT NULL,
@@ -45,7 +38,6 @@ CREATE TABLE teachers (
   CONSTRAINT fk_teachers_faculty FOREIGN KEY (faculty_id) REFERENCES faculties(id)
 ) ENGINE=InnoDB;
 
--- 5. semesters -----------------------------------------------------------
 CREATE TABLE semesters (
   id         TINYINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   name       VARCHAR(30) NOT NULL UNIQUE,
@@ -54,7 +46,6 @@ CREATE TABLE semesters (
   CONSTRAINT chk_semester_dates CHECK (end_date > start_date)
 ) ENGINE=InnoDB;
 
--- 6. rooms ---------------------------------------------------------------
 CREATE TABLE rooms (
   id       SMALLINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   name     VARCHAR(30) NOT NULL UNIQUE,
@@ -62,7 +53,6 @@ CREATE TABLE rooms (
   capacity SMALLINT UNSIGNED NOT NULL
 ) ENGINE=InnoDB;
 
--- 7. courses -------------------------------------------------------------
 CREATE TABLE courses (
   id          INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   code        VARCHAR(12)  NOT NULL UNIQUE,
@@ -84,7 +74,6 @@ CREATE TABLE courses (
   INDEX idx_courses_teacher (teacher_id)
 ) ENGINE=InnoDB;
 
--- 8. course_features -----------------------------------------------------
 CREATE TABLE course_features (
   id        INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   course_id INT UNSIGNED NOT NULL,
@@ -92,12 +81,11 @@ CREATE TABLE course_features (
   CONSTRAINT fk_features_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- 9. course_schedule (one row per weekday of a course) -------------------
 CREATE TABLE course_schedule (
   id         INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   course_id  INT UNSIGNED NOT NULL,
   room_id    SMALLINT UNSIGNED NOT NULL,
-  weekday    TINYINT UNSIGNED NOT NULL,               -- 1 = Monday ... 6 = Saturday
+  weekday    TINYINT UNSIGNED NOT NULL,
   start_time TIME NOT NULL,
   end_time   TIME NOT NULL,
   CONSTRAINT chk_schedule_weekday CHECK (weekday BETWEEN 1 AND 6),
@@ -107,7 +95,6 @@ CREATE TABLE course_schedule (
   UNIQUE KEY uq_course_weekday (course_id, weekday)
 ) ENGINE=InnoDB;
 
--- 10. enrollments --------------------------------------------------------
 CREATE TABLE enrollments (
   id          INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   user_id     INT UNSIGNED NOT NULL,
@@ -126,7 +113,6 @@ CREATE TABLE enrollments (
   INDEX idx_enroll_created       (created_at)
 ) ENGINE=InnoDB;
 
--- 11. reviews ------------------------------------------------------------
 CREATE TABLE reviews (
   id         INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   user_id    INT UNSIGNED NOT NULL,
@@ -140,7 +126,6 @@ CREATE TABLE reviews (
   UNIQUE KEY uq_review_user_course (user_id, course_id)
 ) ENGINE=InnoDB;
 
--- 12. news ---------------------------------------------------------------
 CREATE TABLE news (
   id           INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   author_id    INT UNSIGNED NULL,
@@ -152,7 +137,6 @@ CREATE TABLE news (
   CONSTRAINT fk_news_author FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- 13. messages (contact form) --------------------------------------------
 CREATE TABLE messages (
   id         INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   user_id    INT UNSIGNED NULL,
@@ -164,7 +148,6 @@ CREATE TABLE messages (
   CONSTRAINT fk_messages_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- 14. audit_log (written inside transactions) ----------------------------
 CREATE TABLE audit_log (
   id         INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   user_id    INT UNSIGNED NULL,

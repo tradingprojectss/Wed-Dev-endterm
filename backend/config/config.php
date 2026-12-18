@@ -1,11 +1,4 @@
 <?php
-/**
- * Application configuration.
- * Values can be overridden with environment variables, or by creating
- * backend/config/config.local.php that returns an array (see README).
- *
- * MAMP (macOS) default MySQL credentials are root / root, XAMPP uses root / (empty).
- */
 $config = [
     'db' => [
         'host'    => getenv('UNIHUB_DB_HOST') ?: '127.0.0.1',
@@ -15,9 +8,9 @@ $config = [
         'pass'    => getenv('UNIHUB_DB_PASS') !== false ? getenv('UNIHUB_DB_PASS') : '',
         'charset' => 'utf8mb4',
     ],
-    'debug'       => (bool) getenv('UNIHUB_DEBUG'),   // never enable in production
+    'debug'       => (bool) getenv('UNIHUB_DEBUG'),
     'upload_dir'  => __DIR__ . '/../uploads/avatars',
-    'max_upload'  => 2 * 1024 * 1024,                  // 2 MB
+    'max_upload'  => 2 * 1024 * 1024,
 ];
 
 $local = __DIR__ . '/config.local.php';

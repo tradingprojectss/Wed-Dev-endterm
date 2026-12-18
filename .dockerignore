@@ -1,0 +1,5 @@
+.git
+.DS_Store
+backend/config/config.local.php
+backend/uploads/avatars/*
+!backend/uploads/avatars/.gitkeep

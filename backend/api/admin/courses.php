@@ -5,9 +5,8 @@ require __DIR__ . '/../../lib/serializers.php';
 allow(['GET', 'POST', 'PUT', 'DELETE']);
 $me = require_admin();
 
-/* ------------------------------------------------------------------ READ */
 if (method() === 'GET') {
-    if (isset($_GET['id'])) {                         // one course, for the edit form
+    if (isset($_GET['id'])) {
         $id = int_in($_GET['id'], 1, 4294967295);
         $c = $id ? q('SELECT id, code, title, faculty_id, teacher_id, semester_id, level, credits, capacity, description FROM courses WHERE id = ?', [$id])->fetch() : null;
         if (!$c) fail('Course not found', 404);
@@ -38,7 +37,6 @@ if (method() === 'GET') {
     json_out(['ok' => true, 'courses' => $rows] + pagination_meta($total, $page, $size));
 }
 
-/* ---------------------------------------------------------------- DELETE */
 if (method() === 'DELETE') {
     $id = int_in(body()['id'] ?? null, 1, 4294967295);
     if ($id === null) fail('Invalid course id', 400);
@@ -47,12 +45,11 @@ if (method() === 'DELETE') {
     if ($n > 0) {
         fail("This course has $n enrollment(s) and cannot be deleted. Reject or cancel them first.", 409);
     }
-    q('DELETE FROM courses WHERE id = ?', [$id]);   // features and schedule are removed by ON DELETE CASCADE
+    q('DELETE FROM courses WHERE id = ?', [$id]);
     audit((int) $me['id'], 'delete', 'course', $id);
     json_out(['ok' => true]);
 }
 
-/* ------------------------------------------------------- CREATE / UPDATE */
 $in = body();
 $isUpdate = method() === 'PUT';
 $id = $isUpdate ? int_in($in['id'] ?? null, 1, 4294967295) : null;
@@ -93,7 +90,6 @@ if (!valid_time($start)) $e['start'] = 'Start time is required';
 if (!valid_time($end)) $e['end'] = 'End time is required';
 elseif (valid_time($start) && $end <= $start) $e['end'] = 'End time must be after start time';
 
-// Foreign keys must point to existing rows
 $exists = fn(string $t, ?int $v) => $v !== null && q("SELECT 1 FROM $t WHERE id = ?", [$v])->fetchColumn();
 if (!$exists('faculties', $faculty)) $e['faculty_id'] = 'Choose a faculty';
 if (!$exists('teachers', $teacher)) $e['teacher_id'] = 'Choose a teacher';
@@ -112,7 +108,6 @@ if ($isUpdate) {
         if ($capacity < $used) $e['capacity'] = "Capacity cannot be below the $used seats already taken";
     }
 }
-// Business rule: a room cannot host two courses at the same time
 if (!$e) {
     $in_days = implode(',', array_fill(0, count($days), '?'));
     $busy = q("SELECT c.code FROM course_schedule cs JOIN courses c ON c.id = cs.course_id

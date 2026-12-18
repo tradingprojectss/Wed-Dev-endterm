@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/** What the browser is allowed to know about a user (never the password hash). */
 function public_user(array $u): array
 {
     return [

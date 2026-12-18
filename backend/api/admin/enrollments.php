@@ -26,7 +26,6 @@ if (method() === 'GET') {
     json_out(['ok' => true, 'enrollments' => $rows] + pagination_meta($total, $page, $size));
 }
 
-// PUT: change status (with a consistency check when a closed enrollment is re-opened)
 $in = body();
 $id = int_in($in['id'] ?? null, 1, 4294967295);
 $status = $in['status'] ?? '';

@@ -1,10 +1,7 @@
-/* auth.js — login and registration forms (the real checks happen in PHP; this gives instant feedback). */
-
 UI.ready(function () {
   const page = document.body.dataset.page;
   const nameRe = /^[\p{L}][\p{L}\s'-]{1,59}$/u;
 
-  /* ----- Login ----- */
   if (page === 'login') {
     const form = $('#login-form');
     const params = new URLSearchParams(location.search);
@@ -32,7 +29,6 @@ UI.ready(function () {
     });
   }
 
-  /* ----- Registration ----- */
   if (page === 'register') {
     const form = $('#register-form');
     const rules = {

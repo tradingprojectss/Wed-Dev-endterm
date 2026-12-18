@@ -47,7 +47,6 @@ $c['reviews'] = q(
 )->fetchAll();
 foreach ($c['reviews'] as &$rv) $rv['rating'] = (int) $rv['rating'];
 
-// What the logged-in user can do with this course
 $me = current_user();
 $c['my_enrollment'] = null;
 $c['can_review'] = false;

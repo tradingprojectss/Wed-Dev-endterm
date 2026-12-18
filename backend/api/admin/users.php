@@ -36,6 +36,6 @@ if (method() === 'PUT') {
     json_out(['ok' => true]);
 }
 
-q('DELETE FROM users WHERE id = ?', [$id]);      // enrollments and reviews are removed by ON DELETE CASCADE
+q('DELETE FROM users WHERE id = ?', [$id]);
 audit((int) $me['id'], 'delete', 'user', $id);
 json_out(['ok' => true]);
